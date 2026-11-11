@@ -1,0 +1,46 @@
+# 数据集、脚本和权重不进 git。GitHub 拒收超过 100 MB 的单个文件。
+/datasets/
+/scripts/
+# ~/.config/yolov13/settings.json 把 Ultralytics 的数据集和权重
+# 默认放在 repos/datasets 和 repos/yolov13/weights
+/repos/datasets/
+weights/
+wandb/
+
+# runs/ 里以后的日志和结果进 git，只有最早的环境安装和数据下载日志永远不进
+/runs/setup_env_20261109_225735.log
+/runs/setup_env_20261110_131714.log
+/runs/download_coco_20261110_234107.log
+
+# 模型权重和导出的模型
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.engine
+*.torchscript
+*.tflite
+*_openvino_model/
+*_saved_model/
+*_ncnn_model/
+
+# 压缩包和 Ultralytics 的标注缓存
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.cache
+
+# Python 缓存和安装产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# 编辑器
+.vscode/
+.idea/
