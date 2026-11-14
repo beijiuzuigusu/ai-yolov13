@@ -7,7 +7,7 @@
 | 路径 | 内容 | 进 git |
 | --- | --- | --- |
 | `repos/yolov13/` | YOLOv13 代码，取自 [iMoonLab/yolov13](https://github.com/iMoonLab/yolov13) 的 commit `7328994`，没有带上游的提交历史 | 是 |
-| `runs/` | 实验的日志和结果 | 是，权重和最早的环境安装、数据下载日志除外 |
+| `runs/<日期>/` | 按实验日期分目录（如 `runs/20261111/`），放正式训练和评测的结果 | 是，日志和权重除外 |
 | `scripts/` | 服务器上的环境安装和数据下载脚本 | 否 |
 | `datasets/` | 数据集，COCO 约 20 GB | 否 |
 

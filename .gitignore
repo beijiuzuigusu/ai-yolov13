@@ -7,10 +7,19 @@
 weights/
 wandb/
 
-# runs/ 里以后的日志和结果进 git，只有最早的环境安装和数据下载日志永远不进
+# runs/ 下按日期分目录（如 runs/20261111/）；最早的环境安装和数据下载日志留在 runs/ 下，永远不进
 /runs/setup_env_20261109_225735.log
 /runs/setup_env_20261110_131714.log
 /runs/download_coco_20261110_234107.log
+
+# COCO 评测时保存的检测结果 predictions.json 约 80 MB，可以用 best.pt 重新生成；GitHub 对超过 50 MB 的文件会警告，超过 100 MB 直接拒收
+predictions.json
+
+# 只上传训练结果：runs 下的日志、冒烟测试和官方权重的评测不入库
+/runs/**/*.log
+/runs/20261111/smoke_ddp_n/
+/runs/20261111/smoke_ddp_n_v2/
+/runs/20261111/val_official_n/
 
 # 模型权重和导出的模型
 *.pt
