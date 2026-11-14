@@ -80,6 +80,7 @@ from .conv import (
     RepConv,
     SpatialAttention,
 )
+from .haar import DownsampleHaar, HyperACEHaar
 from .head import OBB, Classify, Detect, Pose, RTDETRDecoder, Segment, WorldDetect, v10Detect
 from .transformer import (
     AIFI,
@@ -170,6 +171,8 @@ __all__ = (
     "HyperACE",
     "DownsampleConv",
     "FullPAD_Tunnel",
+    "HyperACEHaar",
+    "DownsampleHaar",
     "DSC3k2",
     "DSConv"
 )

@@ -69,6 +69,8 @@ from ultralytics.nn.modules import (
     HyperACE,
     DownsampleConv,
     FullPAD_Tunnel,
+    HyperACEHaar,
+    DownsampleHaar,
     DSC3k2
 )
 from ultralytics.utils import DEFAULT_CFG_DICT, DEFAULT_CFG_KEYS, LOGGER, colorstr, emojis, yaml_load
@@ -1072,7 +1074,7 @@ def parse_model(d, ch, verbose=True):  # model_dict, input_channels(3)
             args = [c1, c2, *args[1:]]
         elif m is CBFuse:
             c2 = ch[f[-1]]
-        elif m is HyperACE:
+        elif m in {HyperACE, HyperACEHaar}:
             legacy = False
             c1 = ch[f[1]]
             c2 = args[0]
@@ -1086,7 +1088,7 @@ def parse_model(d, ch, verbose=True):  # model_dict, input_channels(3)
             n = 1
             if scale in "lx":  # for L/X sizes
                 args.append(False)
-        elif m is DownsampleConv:
+        elif m in {DownsampleConv, DownsampleHaar}:
             c1 = ch[f]
             c2 = c1 * 2
             args = [c1]
