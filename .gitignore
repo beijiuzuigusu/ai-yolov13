@@ -20,6 +20,7 @@ predictions.json
 /runs/20261111/smoke_ddp_n/
 /runs/20261111/smoke_ddp_n_v2/
 /runs/20261111/val_official_n/
+/runs/20261115/smoke_ddp_haarpool/
 
 # 模型权重和导出的模型
 *.pt
