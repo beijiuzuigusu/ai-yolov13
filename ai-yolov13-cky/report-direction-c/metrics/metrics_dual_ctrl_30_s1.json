@@ -1,0 +1,28 @@
+{
+  "AP": 0.4164198012584339,
+  "AP50": 0.578051596743052,
+  "AP75": 0.45235748540960785,
+  "APs": 0.2075313373477402,
+  "APm": 0.45719291428439657,
+  "APl": 0.6035163775322004,
+  "images": 5000,
+  "commit": "cf76678abfd1616d22b7f001e8fae6c124c7c212",
+  "coco": "datasets/coco",
+  "weight_source": "screen EMA",
+  "weight_sha256": "c1b9799ef239483679aafda14d7842f1f17dfc0b9575da323ce461decee75bd8",
+  "annotation_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+  "batch": 32,
+  "device": "",
+  "imgsz": 640,
+  "half": false,
+  "rect": true,
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 300,
+  "speed_ms": {
+    "preprocess": 0.05740799903869629,
+    "inference": 0.5427189826965332,
+    "loss": 0.00023756027221679687,
+    "postprocess": 0.5832183837890625
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "settings": {
+    "coco": "datasets/coco",
+    "train": {
+      "task": "detect",
+      "model": "yolov13n.yaml",
+      "pretrained": false,
+      "deterministic": true,
+      "patience": 0,
+      "optimizer": "SGD",
+      "lr0": 0.002,
+      "lrf": 0.01,
+      "momentum": 0.9,
+      "weight_decay": 0.0005,
+      "nbs": 64,
+      "cos_lr": false,
+      "warmup_epochs": 3.0,
+      "close_mosaic": 10,
+      "scale": 0.5,
+      "mosaic": 1.0,
+      "mixup": 0.0,
+      "copy_paste": 0.1,
+      "amp": true,
+      "plots": true,
+      "exist_ok": true,
+      "save": true,
+      "epochs": 30,
+      "imgsz": 640,
+      "batch": 256,
+      "device": "0,2,3,4",
+      "workers": 8,
+      "seed": 0
+    }
+  },
+  "commit": "cf76678abfd1616d22b7f001e8fae6c124c7c212",
+  "teacher_sha256": "cf0fe62e2ef520a63c1e3d380f5771b7ac701b97d07f11a28c314e68618ba072",
+  "variant": "cwd_p4p5",
+  "cwd": {
+    "levels": [
+      "p4",
+      "p5"
+    ],
+    "teacher": "weights/yolov13s.pt",
+    "temperature": 2.0,
+    "weight": 1.0
+  },
+  "initialization": {
+    "type": "common",
+    "checkpoint": "weights/yolov13n.pt",
+    "sha256": "6653035017b0f111f80ec11ed914874ea85699b104aeac1e46e517d16889d6b7"
+  },
+  "script_sha256": {
+    "experiment.py": "a5fb6d8cfd0afb7d45d9282a7886a19ad2f4af32c5efeb15e74b7fdf9adcf1ff",
+    "cwd_training.py": "d991f861f330207a3c5f926031333d5fc7b4a1e961938847faaff15fd3867371"
+  }
+}
