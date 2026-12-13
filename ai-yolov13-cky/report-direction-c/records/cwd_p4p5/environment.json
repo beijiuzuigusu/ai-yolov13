@@ -1,0 +1,13 @@
+{
+  "python": "3.11.13",
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "gpu": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  ],
+  "flash_attention": true,
+  "ddp_backend": "gloo"
+}
