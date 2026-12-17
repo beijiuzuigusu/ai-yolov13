@@ -1,0 +1,26 @@
+{
+  "python": "3.10.20 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:13:20) [MSC v.1942 64 bit (AMD64)]",
+  "torch": "2.14.0+cu126",
+  "torchvision": "0.29.0+cu126",
+  "ultralytics": "8.3.63",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "cuda": "12.6",
+  "train_images": 5000,
+  "val_images": 5000,
+  "subset_sha256": "e6b5eb92503c2456c8b296957afe373ca23ec673c6fe90b516b26ba2f86ec931",
+  "seed": 0,
+  "epochs": 100,
+  "batch": 4,
+  "imgsz": 416,
+  "precision": "FP32",
+  "initialization": "random, no pretrained weights",
+  "mode": "formal_baseline",
+  "offline_training": true,
+  "bbox_iou_loss": "ciou",
+  "source_sha256": {
+    "ultralytics/utils/loss.py": "d076ac9f33eb4825b497d4d225b1ccca3e1b80b32895725666b0f36a8deeba5c",
+    "ultralytics/utils/tal.py": "0cef9cd34e87108eb6a5cacd4699ade25a6a24f0b9caedef7910cebd4b84c67a",
+    "ultralytics/nn/modules/block.py": "8bd30006d937b8aecd9ac9ced31d41a672f8136608d7593ffa336a555e342599",
+    "ultralytics/cfg/models/v13/yolov13.yaml": "09654eb02148c31bf0ac1292ad6e8659a4a35a465ab5834eaff6773e3c3c7091"
+  }
+}

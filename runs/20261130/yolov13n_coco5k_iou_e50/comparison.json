@@ -1,0 +1,46 @@
+{
+  "evaluation": "COCOeval bbox, full val2017, metrics in percent",
+  "protocol": {
+    "epochs": 50,
+    "imgsz": 416,
+    "batch": 4,
+    "seed": 0,
+    "training_subset_sha256": "e6b5eb92503c2456c8b296957afe373ca23ec673c6fe90b516b26ba2f86ec931",
+    "checkpoint_resume_epochs": [
+      3,
+      5
+    ]
+  },
+  "results": [
+    {
+      "loss": "CIOU",
+      "AP": 4.3159,
+      "AP50": 7.553,
+      "AP75": 4.1903,
+      "AP_S": 1.4395,
+      "AP_M": 4.7,
+      "AP_L": 6.7979,
+      "delta_AP_pp": 0.0
+    },
+    {
+      "loss": "DIOU",
+      "AP": 4.5728,
+      "AP50": 7.9925,
+      "AP75": 4.534,
+      "AP_S": 1.408,
+      "AP_M": 4.9205,
+      "AP_L": 7.3259,
+      "delta_AP_pp": 0.2569
+    },
+    {
+      "loss": "GIOU",
+      "AP": 4.4978,
+      "AP50": 7.8454,
+      "AP75": 4.5162,
+      "AP_S": 1.3709,
+      "AP_M": 4.9961,
+      "AP_L": 7.1912,
+      "delta_AP_pp": 0.1819
+    }
+  ]
+}

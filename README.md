@@ -65,3 +65,5 @@ python local_baseline/train_coco5k.py --epochs 100 --batch 4 --loss giou --evalu
 
 最终指标见各组的 `coco_metrics.json`。再次运行对照入口可刷新 `iou_loss_comparison_e100/comparison.csv`。
 复现实验时请在启动前记录 `git rev-parse HEAD` 和工作区状态。
+
+[100 轮正式结果](runs/20261202/yolov13n_coco5k_iou_e100/RESULTS.md) · [50 轮预实验](runs/20261130/yolov13n_coco5k_iou_e50/RESULTS.md) · [实验记录表](local_baseline/experiments.csv)
