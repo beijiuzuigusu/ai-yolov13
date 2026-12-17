@@ -1,0 +1,17 @@
+# Additional packages installed into .venv-local, on top of the existing CUDA PyTorch environment.
+timm==1.0.14
+einops==0.8.1
+seaborn==0.13.2
+py-cpuinfo==9.0.0
+ultralytics-thop==2.0.18
+pycocotools==2.0.10
+numpy==1.26.4
+pandas==2.3.3
+matplotlib==3.7.1
+scipy==1.15.3
+opencv-python==4.10.0.84
+Pillow==12.3.0
+PyYAML==6.0.3
+requests==2.34.2
+tqdm==4.70.1
+psutil==7.2.2

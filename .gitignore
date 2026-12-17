@@ -53,3 +53,8 @@ dist/
 # 编辑器
 .vscode/
 .idea/
+
+# 实验三的本地输出，正式记录另存到 runs/<日期>/
+/runs/local_baseline/
+/.local-config/
+/.local-cache/

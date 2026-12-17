@@ -27,3 +27,41 @@
 ## 许可证
 
 `repos/yolov13/` 的代码来自 iMoonLab/yolov13（基于 Ultralytics），使用 AGPL-3.0 许可证，见 `repos/yolov13/LICENSE`。
+
+## 实验三（方向 B） · YOLOv13-N 边框回归损失
+
+从小组 `main` 的 `746ef34` 出发，沿用上文所列 iMoonLab 版本和 AGPL-3.0 许可证。
+在 `repos/yolov13/ultralytics/utils/loss.py` 中增加模型配置项 `bbox_iou_loss`，默认 ciou，可切换 diou 或 giou。
+只改变边框回归损失中的 IoU 项。标签分配、DFL、分类损失和推理结构沿用原实现。
+实验入口放在 `local_baseline/`，运行输出在 `runs/local_baseline/`。
+
+### 复现步骤
+
+在仓库根目录运行。原环境为 Windows、Python 3.10.20、RTX 3050 Ti Laptop、CUDA 12.6，
+torch 2.14.0+cu126、torchvision 0.29.0+cu126。先安装匹配 GPU 的 PyTorch 和 torchvision，
+再安装以下依赖。脚本优先使用仓库中的 Ultralytics 8.3.63。
+
+```shell
+python -m pip install -r local_baseline/requirements-local-extra.txt
+python local_baseline/prepare_coco5k.py
+python local_baseline/run_iou_comparison.py --epochs 100
+```
+
+准备程序读取 Ultralytics 的 COCO2017 分割标签包，按文件名排序后用 seed 0 抽取 5,000 张训练图片，
+并准备全部 5,000 张 val2017 图片及官方标注。已有本地数据时可改用
+`python local_baseline/prepare_coco5k.py --local-only --local-images-root /path/to/coco --labels-archive /path/to/coco2017labels-segments.zip`。
+图片根目录下应有 train2017 和 val2017，或将两者放在 images 下。
+
+三组依次训练，分别在第 2、4 轮后保存并续训。中断后重跑同一入口可从已有记录继续。
+50 轮预实验可单独用 `--epochs 50` 运行。完整训练后，以下命令会重新加载各组的 best.pt，
+核对轮次和实验配置，在完整 val2017 上评估。需保留本次训练的运行目录、权重和数据。
+本仓库按约定排除权重，首次复现请先训练。
+
+```shell
+python local_baseline/train_coco5k.py --epochs 100 --batch 4 --loss ciou --evaluate-only
+python local_baseline/train_coco5k.py --epochs 100 --batch 4 --loss diou --evaluate-only
+python local_baseline/train_coco5k.py --epochs 100 --batch 4 --loss giou --evaluate-only
+```
+
+最终指标见各组的 `coco_metrics.json`。再次运行对照入口可刷新 `iou_loss_comparison_e100/comparison.csv`。
+复现实验时请在启动前记录 `git rev-parse HEAD` 和工作区状态。
